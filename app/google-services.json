@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "46766563179",
+    "project_id": "projectdompetku",
+    "storage_bucket": "projectdompetku.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46766563179:android:19920e5370a9cb68b4762e",
+        "android_client_info": {
+          "package_name": "FelixVal05.projectdompetku"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOSqYu7tFp-L0mPyhAqbm5W-_wXTFOfmI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
