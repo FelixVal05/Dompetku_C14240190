@@ -5,83 +5,130 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:background="@color/hitam"
     tools:context=".LaporanActivity">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Laporan Bulanan"
-        android:textSize="20sp"
-        android:textStyle="bold">
-    </TextView>
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:text="Bulan">
-    </TextView>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Laporan Bulanan"
+            android:textColor="@color/orange"
+            android:textSize="24sp"
+            android:textStyle="bold">
+        </TextView>
 
-    <Spinner
-        android:id="@+id/spBulan"
-        android:layout_width="match_parent"
-        android:layout_height="48dp">
-    </Spinner>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/etTahun"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:hint="Tahun"
-        android:inputType="number">
-    </EditText>
+            <Spinner
+                android:id="@+id/spBulan"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="2"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_spinner"
+                android:paddingStart="8dp">
+            </Spinner>
 
-    <Button
-        android:id="@+id/btnHitung"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Hitung">
-    </Button>
+            <EditText
+                android:id="@+id/etTahun"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_input"
+                android:hint="Tahun"
+                android:inputType="number"
+                android:paddingStart="12dp"
+                android:textColor="@color/white"
+                android:textColorHint="@color/abu">
+            </EditText>
 
-    <TextView
-        android:id="@+id/tvPeriode"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="Periode : -"
-        android:textStyle="bold">
-    </TextView>
+        </LinearLayout>
 
-    <TextView
-        android:id="@+id/tvLapPemasukan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Total Pemasukan : Rp 0"
-        android:textColor="#2E7D32">
-    </TextView>
+        <Button
+            android:id="@+id/btnTampilkan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/orange"
+            android:text="Tampilkan Laporan"
+            android:textColor="@color/black">
+        </Button>
 
-    <TextView
-        android:id="@+id/tvLapPengeluaran"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Total Pengeluaran : Rp 0"
-        android:textColor="#C62828">
-    </TextView>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_saldo"
+            android:orientation="vertical"
+            android:padding="20dp">
 
-    <TextView
-        android:id="@+id/tvLapSelisih"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Selisih : Rp 0"
-        android:textStyle="bold">
-    </TextView>
+            <TextView
+                android:id="@+id/tvPeriode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Periode : -"
+                android:textColor="@color/orange"
+                android:textSize="16sp"
+                android:textStyle="bold">
+            </TextView>
 
-    <TextView
-        android:id="@+id/tvLapJumlah"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Jumlah Transaksi : 0">
-    </TextView>
+            <TextView
+                android:id="@+id/tvLapPemasukan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Total Pemasukan : Rp 0"
+                android:textColor="@color/white"
+                android:textSize="15sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvLapPengeluaran"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Total Pengeluaran : Rp 0"
+                android:textColor="@color/white"
+                android:textSize="15sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvLapJumlah"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Jumlah Transaksi : 0"
+                android:textColor="@color/abu"
+                android:textSize="14sp">
+            </TextView>
+
+            <TextView
+                android:id="@+id/tvLapSelisih"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Selisih : Rp 0"
+                android:textColor="@color/orange"
+                android:textSize="20sp"
+                android:textStyle="bold">
+            </TextView>
+
+        </LinearLayout>
+
+    </LinearLayout>
 
 </LinearLayout>

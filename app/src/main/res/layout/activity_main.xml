@@ -5,132 +5,198 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:padding="16dp"
+    android:background="@color/hitam"
     tools:context=".MainActivity">
-
-    <TextView
-        android:id="@+id/tvJudul"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:gravity="center"
-        android:text="DompetKu"
-        android:textSize="24sp"
-        android:textStyle="bold">
-    </TextView>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text="Saldo Saat Ini">
-    </TextView>
-
-    <TextView
-        android:id="@+id/tvSaldo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:gravity="center"
-        android:text="Rp 0"
-        android:textSize="28sp"
-        android:textStyle="bold">
-    </TextView>
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="DompetKu"
+            android:textColor="@color/orange"
+            android:textSize="28sp"
+            android:textStyle="bold">
+        </TextView>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Catat keuanganmu setiap hari"
+            android:textColor="@color/abu"
+            android:textSize="14sp">
+        </TextView>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_saldo"
+            android:orientation="vertical"
+            android:padding="20dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Total Pemasukan">
+                android:text="Saldo Saat Ini"
+                android:textColor="@color/abu"
+                android:textSize="14sp">
             </TextView>
 
             <TextView
-                android:id="@+id/tvTotalPemasukan"
+                android:id="@+id/tvSaldo"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
                 android:text="Rp 0"
-                android:textColor="#2E7D32"
-                android:textSize="16sp"
+                android:textColor="@color/orange"
+                android:textSize="28sp"
                 android:textStyle="bold">
             </TextView>
+
+            <TextView
+                android:id="@+id/tvJumlahTransaksi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="0 transaksi"
+                android:textColor="@color/abu"
+                android:textSize="13sp">
+            </TextView>
+
         </LinearLayout>
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Total Pengeluaran">
-            </TextView>
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
 
-            <TextView
-                android:id="@+id/tvTotalPengeluaran"
-                android:layout_width="wrap_content"
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pemasukan"
+                    android:textColor="@color/abu"
+                    android:textSize="13sp">
+                </TextView>
+
+                <TextView
+                    android:id="@+id/tvTotalPemasukan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Rp 0"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold">
+                </TextView>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="Rp 0"
-                android:textColor="#C62828"
-                android:textSize="16sp"
-                android:textStyle="bold">
-            </TextView>
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:padding="14dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Pengeluaran"
+                    android:textColor="@color/abu"
+                    android:textSize="13sp">
+                </TextView>
+
+                <TextView
+                    android:id="@+id/tvTotalPengeluaran"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Rp 0"
+                    android:textColor="@color/white"
+                    android:textSize="15sp"
+                    android:textStyle="bold">
+                </TextView>
+
+            </LinearLayout>
+
         </LinearLayout>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Menu"
+            android:textColor="@color/white"
+            android:textSize="16sp"
+            android:textStyle="bold">
+        </TextView>
+
+        <Button
+            android:id="@+id/btnPemasukan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/orange"
+            android:text="Catat Pemasukan"
+            android:textColor="@color/black">
+        </Button>
+
+        <Button
+            android:id="@+id/btnPengeluaran"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/orange"
+            android:text="Catat Pengeluaran"
+            android:textColor="@color/black">
+        </Button>
+
+        <Button
+            android:id="@+id/btnTransaksi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Daftar Transaksi"
+            android:textColor="@color/orange">
+        </Button>
+
+        <Button
+            android:id="@+id/btnLaporan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Laporan Bulanan"
+            android:textColor="@color/orange">
+        </Button>
+
+        <Button
+            android:id="@+id/btnKategori"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Kelola Kategori"
+            android:textColor="@color/orange">
+        </Button>
+
     </LinearLayout>
-
-    <TextView
-        android:id="@+id/tvJumlahTransaksi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="16dp"
-        android:text="0 transaksi">
-    </TextView>
-
-    <Button
-        android:id="@+id/btnKategori"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Kategori">
-    </Button>
-
-    <Button
-        android:id="@+id/btnPemasukan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Pemasukan">
-    </Button>
-
-    <Button
-        android:id="@+id/btnPengeluaran"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Pengeluaran">
-    </Button>
-
-    <Button
-        android:id="@+id/btnTransaksi"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Daftar Transaksi">
-    </Button>
-
-    <Button
-        android:id="@+id/btnLaporan"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Laporan Bulanan">
-    </Button>
 
 </LinearLayout>

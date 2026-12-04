@@ -2,4 +2,9 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="hitam">#121212</color>
+    <color name="hitam_card">#1E1E1E</color>
+    <color name="orange">#FF8C00</color>
+    <color name="orange_muda">#FFB04D</color>
+    <color name="abu">#AAAAAA</color>
 </resources>

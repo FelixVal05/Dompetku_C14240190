@@ -45,7 +45,7 @@ class LaporanActivity : AppCompatActivity() {
 
         hitungLaporan()
 
-        binding.btnHitung.setOnClickListener {
+        binding.btnTampilkan.setOnClickListener {
             hitungLaporan()
         }
     }

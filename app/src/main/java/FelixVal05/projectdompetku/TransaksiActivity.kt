@@ -129,7 +129,6 @@ class TransaksiActivity : AppCompatActivity() {
         adapterTrx.setOnItemClickCallBack(object : adapterTransaksi.OnItemClickCallBack {
             override fun onItemClicked(pos: Int) {
                 val item = _arTampil[pos]
-                // cari posisi asli di list pemasukan / pengeluaran
                 var posisiAsli = 0
                 if (item.jenis == "Pemasukan") {
                     posisiAsli = _arPemasukan.indexOf(item)
