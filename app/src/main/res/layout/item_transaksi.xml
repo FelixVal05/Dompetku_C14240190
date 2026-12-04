@@ -53,16 +53,43 @@
             android:textStyle="bold">
         </TextView>
 
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Belum Sync"
+            android:textColor="@color/abu"
+            android:textSize="12sp">
+        </TextView>
+
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btnHapus"
+    <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:backgroundTint="@color/hitam"
-        android:text="Hapus"
-        android:textColor="@color/orange"
-        android:textSize="12sp">
-    </Button>
+        android:orientation="vertical">
+
+        <Button
+            android:id="@+id/btnSync"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/orange"
+            android:text="Sync"
+            android:textColor="@color/black"
+            android:textSize="12sp">
+        </Button>
+
+        <Button
+            android:id="@+id/btnHapus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam"
+            android:text="Hapus"
+            android:textColor="@color/orange"
+            android:textSize="12sp">
+        </Button>
+
+    </LinearLayout>
 
 </LinearLayout>

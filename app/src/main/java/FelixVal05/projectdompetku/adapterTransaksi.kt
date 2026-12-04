@@ -13,6 +13,7 @@ class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) :
     interface OnItemClickCallBack {
         fun onItemClicked(pos: Int)
         fun delData(pos: Int)
+        fun syncData(pos: Int)
     }
 
     fun setOnItemClickCallBack(onItemClickCallBack: OnItemClickCallBack) {
@@ -46,17 +47,31 @@ class adapterTransaksi(private val listTransaksi: ArrayList<dcTransaksi>) :
             holder.binding.tvJumlah.text = "+ Rp ${transaksi.jumlah}"
         }
 
+        if (transaksi.sync) {
+            holder.binding.tvStatus.text = "✓ Sudah Sync"
+        }
+        else {
+            holder.binding.tvStatus.text = "• Belum Sync"
+        }
+
         holder.itemView.setOnClickListener {
-            val currentPosition = holder.bindingAdapterPosition
-            if (currentPosition != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
-                onItemClickCallBack.onItemClicked(currentPosition)
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
+                onItemClickCallBack.onItemClicked(pos)
             }
         }
 
         holder.binding.btnHapus.setOnClickListener {
-            val currentPosition = holder.bindingAdapterPosition
-            if (currentPosition != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
-                onItemClickCallBack.delData(currentPosition)
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized) {
+                onItemClickCallBack.delData(pos)
+            }
+        }
+
+        holder.binding.btnSync.setOnClickListener {
+            val pos = holder.bindingAdapterPosition
+            if (pos != RecyclerView.NO_POSITION && ::onItemClickCallBack.isInitialized){
+                onItemClickCallBack.syncData(pos)
             }
         }
     }

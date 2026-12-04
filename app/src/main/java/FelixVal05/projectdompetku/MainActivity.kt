@@ -1,11 +1,13 @@
 package FelixVal05.projectdompetku
 
 import FelixVal05.projectdompetku.databinding.ActivityMainBinding
+import android.app.AlertDialog
 import android.content.Intent
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.gson.Gson
@@ -28,6 +30,8 @@ class MainActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+        val username = sp.getString("spLogin","")
+        binding.tvUser.text = "Halo, $username"
 
         binding.btnKategori.setOnClickListener {
             val intent = Intent(this@MainActivity, KategoriActivity::class.java)
@@ -93,5 +97,39 @@ class MainActivity : AppCompatActivity() {
         binding.tvTotalPemasukan.text = "Rp $totalPemasukan"
         binding.tvTotalPengeluaran.text = "Rp $totalPengeluaran"
         binding.tvJumlahTransaksi.text = "${arPemasukan.size + arPengeluaran.size} transaksi"
+    }
+
+    private fun logout(){
+        var belumSync = 0
+        for (t in ambilData("spPemasukan")){
+            if (!t.sync){
+                belumSync++
+            }
+        }
+        for (t in ambilData("spPengeluaran")) {
+            if (!t.sync){
+                belumSync++
+            }
+        }
+
+        var pesan = "Apakah Benar ingin logout ?"
+        if (belumSync > 0){
+            pesan = "Ada $belumSync data yang belum di-sync dan akan hilang. Tetap logout ?"
+        }
+
+        AlertDialog.Builder(this@MainActivity)
+            .setTitle("Konfirmasi Logout")
+            .setMessage(pesan)
+            .setPositiveButton("Logout"){_, _ ->
+                sp.edit {
+                    remove("spLogin")
+                    remove("spPemasukan")
+                    remove("spPengeluaran")
+                }
+                val intent = Intent(this@MainActivity, LoginActivity::class.java)
+                startActivity(intent)
+                finish()
+            }
+            .setNegativeButton("Batal",null).show()
     }
 }
