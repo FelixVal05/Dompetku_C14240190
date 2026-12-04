@@ -5,5 +5,8 @@ data class dcTransaksi(
     var kategori: String,
     var jumlah: Int,
     var keterangan: String,
-    var jenis : String = ""
+    var jenis : String = "",
+    var id: String = "",
+    var username: String = "",
+    var sync : Boolean = false
 )
