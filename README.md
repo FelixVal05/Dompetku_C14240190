@@ -1,14 +1,19 @@
 # DompetKu
 
-Project Pemrograman Android – Aplikasi pencatatan keuangan pribadi.
-
-## Progress Minggu 1
-
-1. Dashboard - Menampilkan ringkasan keuangan ✅ (27 November 2026)
-2. Kategori - Membuat master kategori ✅ (25 November 2026)
-3. Income - Mencatat, mengubah, dan menghapus pemasukan ✅ (25 November 2026)
-4. Expense - Mencatat, mengubah, dan menghapus pengeluaran ✅ (25 November 2026)
-5. Transaksi - Menampilkan daftar transaksi dan trigger untuk ubah dan hapus, serta pencarian, filter, dan sorting ✅ (27 November 2026)
-6. Saldo - Menampilkan saldo saat ini ✅ (27 November 2026)
-7. Laporan - Menghitung pemasukan dan pengeluaran dalam bulan tertentu ✅ (27 November 2026)
+## Minggu 1
+1. Dashboard ✅ (27 November 2026)
+2. Kategori ✅ (25 November 2026)
+3. Income ✅ (25 November 2026)
+4. Expense ✅ (25 November 2026)
+5. Transaksi ✅ (27 November 2026)
+6. Saldo ✅ (27 November 2026)
+7. Laporan ✅ (27 November 2026)
 8. Menyimpan data ke dalam Shared Preferences ✅ (25 November 2026)
+
+## Minggu 2
+1. Register dan terdaftar di Firestore ✅ (4 Desember 2026)
+2. Login menggunakan akun yang terdaftar ✅ (4 Desember 2026)
+3. Logout keluar dari akun ✅ (4 Desember 2026)
+4. CRUD transaksi ke Firestore (Sync) ✅ (4 Desember 2026)
+5. Sync bisa dilakukan per data / keseluruhan data ✅ (4 Desember 2026)
+6. Filter data ✅ (4 Desember 2026)
