@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -27,7 +28,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Daftar Transaksi"
+                android:text="Transaksi"
                 android:textColor="@color/orange"
                 android:textSize="24sp"
                 android:textStyle="bold">
@@ -54,47 +55,69 @@
             android:hint="Cari kategori / keterangan"
             android:padding="12dp"
             android:textColor="@color/white"
-            android:textColorHint="@color/abu">
+            android:textColorHint="@color/abu"
+            android:textSize="14sp">
         </EditText>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Jenis"
+            android:textColor="@color/abu"
+            android:textSize="12sp">
+        </TextView>
 
         <RadioGroup
             android:id="@+id/rgFilter"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
             android:orientation="horizontal">
 
             <RadioButton
                 android:id="@+id/rbSemua"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:buttonTint="@color/orange"
+                android:layout_weight="1"
                 android:checked="true"
                 android:text="Semua"
-                android:textColor="@color/white">
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:buttonTint="@color/orange">
             </RadioButton>
 
             <RadioButton
                 android:id="@+id/rbFilterPemasukan"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:buttonTint="@color/orange"
-                android:text="Pemasukan"
-                android:textColor="@color/white">
+                android:layout_weight="1"
+                android:text="Masuk"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:buttonTint="@color/orange">
             </RadioButton>
 
             <RadioButton
                 android:id="@+id/rbFilterPengeluaran"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:buttonTint="@color/orange"
-                android:text="Pengeluaran"
-                android:textColor="@color/white">
+                android:layout_weight="1"
+                android:text="Keluar"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:buttonTint="@color/orange">
             </RadioButton>
 
         </RadioGroup>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Status"
+            android:textColor="@color/abu"
+            android:textSize="12sp">
+        </TextView>
 
         <RadioGroup
             android:id="@+id/rgStatus"
@@ -104,32 +127,36 @@
 
             <RadioButton
                 android:id="@+id/rbStatusSemua"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:buttonTint="@color/orange"
+                android:layout_weight="1"
                 android:checked="true"
-                android:text="Semua Status"
-                android:textColor="@color/white">
+                android:text="Semua"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:buttonTint="@color/orange">
             </RadioButton>
 
             <RadioButton
                 android:id="@+id/rbSudahSync"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:buttonTint="@color/orange"
-                android:text="Sudah Sync"
-                android:textColor="@color/white">
+                android:layout_weight="1"
+                android:text="Sudah"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:buttonTint="@color/orange">
             </RadioButton>
 
             <RadioButton
                 android:id="@+id/rbBelumSync"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:buttonTint="@color/orange"
-                android:text="Belum Sync"
-                android:textColor="@color/white">
+                android:layout_weight="1"
+                android:text="Belum"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:buttonTint="@color/orange">
             </RadioButton>
 
         </RadioGroup>
@@ -147,7 +174,7 @@
                 android:layout_height="48dp"
                 android:layout_weight="1"
                 android:layout_marginEnd="8dp"
-                android:background="@drawable/bg_spinner"
+                android:background="@drawable/bg_input"
                 android:paddingStart="8dp">
             </Spinner>
 
@@ -157,7 +184,8 @@
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/orange"
                 android:text="Terapkan"
-                android:textColor="@color/black">
+                android:textColor="@color/black"
+                android:textSize="13sp">
             </Button>
 
         </LinearLayout>

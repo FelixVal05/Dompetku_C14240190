@@ -59,6 +59,10 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this@MainActivity, LaporanActivity::class.java)
             startActivity(intent)
         }
+
+        binding.btnLogout.setOnClickListener {
+            logout()
+        }
     }
 
     override fun onResume() {
