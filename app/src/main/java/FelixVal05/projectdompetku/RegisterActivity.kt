@@ -70,7 +70,7 @@ class RegisterActivity : AppCompatActivity() {
 
     private fun tambahUser(username: String, password: String){
         val userBaru = dcUser(username,password)
-        db.collection(userBaru.username)
+        db.collection("tbUser")
             .document(userBaru.username)
             .set(userBaru)
             .addOnSuccessListener {

@@ -45,7 +45,7 @@ class LoginActivity : AppCompatActivity() {
             val username = binding.etUsername.text.toString().trim()
             val password = binding.etPassword.text.toString().trim()
 
-            if (username.isEmpty()){
+            if (username.isEmpty() || password.isEmpty()){
                 Toast.makeText(this, "Username dan password harus diisi", Toast.LENGTH_SHORT).show()
             }
             else {

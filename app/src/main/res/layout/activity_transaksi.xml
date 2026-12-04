@@ -17,20 +17,39 @@
         android:paddingTop="16dp"
         android:paddingBottom="16dp">
 
-        <TextView
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Daftar Transaksi"
-            android:textColor="@color/orange"
-            android:textSize="24sp"
-            android:textStyle="bold">
-        </TextView>
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Daftar Transaksi"
+                android:textColor="@color/orange"
+                android:textSize="24sp"
+                android:textStyle="bold">
+            </TextView>
+
+            <Button
+                android:id="@+id/btnSyncSemua"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/orange"
+                android:text="Sync Semua"
+                android:textColor="@color/black"
+                android:textSize="12sp">
+            </Button>
+
+        </LinearLayout>
 
         <EditText
             android:id="@+id/etCari"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="12dp"
             android:background="@drawable/bg_input"
             android:hint="Cari kategori / keterangan"
             android:padding="12dp"
@@ -72,6 +91,44 @@
                 android:layout_marginStart="8dp"
                 android:buttonTint="@color/orange"
                 android:text="Pengeluaran"
+                android:textColor="@color/white">
+            </RadioButton>
+
+        </RadioGroup>
+
+        <RadioGroup
+            android:id="@+id/rgStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <RadioButton
+                android:id="@+id/rbStatusSemua"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:buttonTint="@color/orange"
+                android:checked="true"
+                android:text="Semua Status"
+                android:textColor="@color/white">
+            </RadioButton>
+
+            <RadioButton
+                android:id="@+id/rbSudahSync"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:buttonTint="@color/orange"
+                android:text="Sudah Sync"
+                android:textColor="@color/white">
+            </RadioButton>
+
+            <RadioButton
+                android:id="@+id/rbBelumSync"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:buttonTint="@color/orange"
+                android:text="Belum Sync"
                 android:textColor="@color/white">
             </RadioButton>
 
