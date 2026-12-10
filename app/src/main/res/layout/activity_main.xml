@@ -207,6 +207,15 @@
         </Button>
 
         <Button
+            android:id="@+id/btnBudget"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/hitam_card"
+            android:text="Budget Bulanan"
+            android:textColor="@color/orange">
+        </Button>
+
+        <Button
             android:id="@+id/btnLaporan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
