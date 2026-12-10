@@ -17,3 +17,9 @@
 4. CRUD transaksi ke Firestore (Sync) ✅ (4 Desember 2026)
 5. Sync bisa dilakukan per data / keseluruhan data ✅ (4 Desember 2026)
 6. Filter data ✅ (4 Desember 2026)
+
+## Minggu 3
+1. Fitur Budgeting per kategori yang disimpan di Room kemudian sync ke Firebase ✅ (11 Desember 2026)
+2. Sync bisa dilakukan satu per satu / keseluruhan budget ✅ (11 Desember 2026)
+3. Notifikasi apabila Budget hampir terlampau ✅ (11 Desember 2026)
+4. Penggunaan budget di reset per bulan ✅ (11 Desember 2026)
