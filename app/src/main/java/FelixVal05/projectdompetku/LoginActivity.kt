@@ -1,5 +1,7 @@
 package FelixVal05.projectdompetku
 
+import FelixVal05.projectdompetku.database.Budget
+import FelixVal05.projectdompetku.database.DompetDatabase
 import FelixVal05.projectdompetku.databinding.ActivityLoginBinding
 import android.content.Intent
 import android.content.SharedPreferences
@@ -20,6 +22,8 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     lateinit var sp: SharedPreferences
     lateinit var db: FirebaseFirestore
+    private lateinit var DB: DompetDatabase
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -33,6 +37,7 @@ class LoginActivity : AppCompatActivity() {
 
         sp = getSharedPreferences("data_sp",MODE_PRIVATE)
         db = Firebase.firestore
+        DB = DompetDatabase.getDatabase(this)
 
         val userLogin = sp.getString("spLogin",null)
         if (userLogin!=null){
@@ -109,6 +114,35 @@ class LoginActivity : AppCompatActivity() {
                 sp.edit {
                     putString("spPemasukan",gson.toJson(arPemasukan))
                     putString("spPengeluaran",gson.toJson(arPengeluaran))
+                }
+
+                ambilBudgetCloud(username)
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+                Toast.makeText(this@LoginActivity, "Gagal mengambil data", Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun ambilBudgetCloud(username: String){
+        db.collection("tbBudget").get()
+            .addOnSuccessListener { result ->
+                DB.budgetDao().deleteAll()
+
+                for (item in result){
+                    if (item.data["username"].toString() == username){
+                        val b = Budget(
+                            0,
+                            item.data["kategori"].toString(),
+                            item.data["batas"].toString().toInt(),
+                            username,
+                            true
+                        )
+                        DB.budgetDao().insert(b)
+                    }
+                }
+
+                sp.edit {
                     putString("spLogin",username)
                 }
                 Toast.makeText(this@LoginActivity, "Selamat datang, $username", Toast.LENGTH_SHORT).show()
@@ -118,7 +152,7 @@ class LoginActivity : AppCompatActivity() {
             }
             .addOnFailureListener {
                 Log.d("Firebase", it.message.toString())
-                Toast.makeText(this@LoginActivity, "Gagal mengambil data", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@LoginActivity, "Gagal mengambil budget", Toast.LENGTH_SHORT).show()
             }
     }
 }

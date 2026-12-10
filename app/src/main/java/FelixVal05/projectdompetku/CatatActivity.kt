@@ -1,6 +1,7 @@
 package FelixVal05.projectdompetku
 
 import FelixVal05.projectdompetku.databinding.ActivityCatatBinding
+import FelixVal05.projectdompetku.helper.BudgetHelper
 import android.app.DatePickerDialog
 import android.content.SharedPreferences
 import android.os.Bundle
@@ -115,6 +116,11 @@ class CatatActivity : AppCompatActivity() {
                     Toast.makeText(this, "$jenis berhasil diupdate", Toast.LENGTH_SHORT).show()
                 }
                 simpanKeSP()
+
+                if (jenis == "Pengeluaran") {
+                    BudgetHelper.cekBudget(this, kategori, username)
+                }
+
                 tampilKanData()
                 hitungTotal()
                 resetForm()
