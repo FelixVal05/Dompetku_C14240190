@@ -1,20 +1,27 @@
 package FelixVal05.projectdompetku
 
+import FelixVal05.projectdompetku.database.DompetDatabase
 import FelixVal05.projectdompetku.databinding.ActivityMainBinding
 import android.app.AlertDialog
 import android.content.Intent
 import android.content.SharedPreferences
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import android.Manifest
+import android.content.pm.PackageManager
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
+    private lateinit var DB: DompetDatabase
 
     lateinit var sp: SharedPreferences
 
@@ -30,6 +37,14 @@ class MainActivity : AppCompatActivity() {
         }
 
         sp = getSharedPreferences("data_sp", MODE_PRIVATE)
+        DB = DompetDatabase.getDatabase(this)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+            }
+        }
+
         val username = sp.getString("spLogin","")
         binding.tvUser.text = "Halo, $username"
 
@@ -54,6 +69,12 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this@MainActivity, TransaksiActivity::class.java)
             startActivity(intent)
         }
+
+        binding.btnBudget.setOnClickListener {
+            val intent = Intent(this@MainActivity, BudgetActivity::class.java)
+            startActivity(intent)
+        }
+
 
         binding.btnLaporan.setOnClickListener {
             val intent = Intent(this@MainActivity, LaporanActivity::class.java)
